@@ -1,0 +1,18 @@
+base_model: distilroberta-base
+dataset_dir: data/processed
+output_dir: artifacts/fintone-lora
+seed: 42
+max_length: 256
+learning_rate: 0.0002
+epochs: 5
+train_batch_size: 16
+eval_batch_size: 32
+gradient_accumulation_steps: 2
+weight_decay: 0.01
+warmup_ratio: 0.1
+lora_r: 16
+lora_alpha: 32
+lora_dropout: 0.05
+track_project: fintone-financial-sentiment
+track_run: distilroberta-lora-v1
+

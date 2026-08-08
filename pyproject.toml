@@ -1,0 +1,39 @@
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[project]
+name = "fintone"
+version = "0.1.0"
+description = "Reproducible LoRA fine-tuning and evaluation for financial-domain sentiment"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "Apache-2.0" }
+dependencies = [
+  "datasets>=3.2,<5", "evaluate>=0.4.3,<1", "numpy>=1.26,<3",
+  "joblib>=1.4,<2", "pandas>=2.2,<3", "peft>=0.14,<1", "pydantic>=2.10,<3",
+  "scikit-learn>=1.5,<2", "torch>=2.4,<3", "transformers>=4.48,<6",
+  "typer>=0.15,<1", "pyyaml>=6.0,<7"
+]
+
+[project.optional-dependencies]
+tracking = ["trackio>=0.2,<1"]
+serve = ["fastapi>=0.115,<1", "uvicorn[standard]>=0.34,<1"]
+dev = ["pytest>=8.3,<9", "pytest-cov>=6,<7", "ruff>=0.9,<1", "mypy>=1.14,<2", "httpx>=0.28,<1"]
+
+[project.scripts]
+fintone = "fintone.cli:app"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/fintone"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q --disable-warnings"
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]

@@ -1,0 +1,11 @@
+### Health
+GET http://localhost:8000/health
+
+### Predict
+POST http://localhost:8000/predict
+Content-Type: application/json
+
+{
+  "text": "Management lowered guidance because input costs remained above expectations."
+}
+

@@ -1,0 +1,10 @@
+input_path: data/raw/sample.jsonl
+output_dir: data/processed
+seed: 42
+train_fraction: 0.70
+validation_fraction: 0.15
+test_fraction: 0.15
+min_chars: 12
+max_chars: 3000
+allowed_licenses: ["synthetic-demo", "CC-BY-4.0", "CC-BY-SA-4.0"]
+
